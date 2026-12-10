@@ -828,6 +828,20 @@ class PostgresqlDefaultCompareTest(TestBase):
     def test_compare_string_nonblank_default(self):
         self._compare_default_roundtrip(String(8), "hi")
 
+    def test_compare_string_default_w_quote(self):
+        """test #1897"""
+        self._compare_default_roundtrip(String(20), "it's")
+
+    def test_compare_string_default_w_quote_diff(self):
+        """test #1897"""
+        self._compare_default_roundtrip(String(20), "it's", "its")
+
+    def test_compare_string_default_w_quoted_expression_diff(self):
+        """test #1897"""
+        self._compare_default_roundtrip(
+            String(20), "different", "x' OR 'a'='a"
+        )
+
     def test_compare_interval_str(self):
         # this form shouldn't be used but testing here
         # for compatibility

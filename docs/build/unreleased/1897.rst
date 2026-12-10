@@ -1,0 +1,8 @@
+.. change::
+    :tags: bug, postgresql, autogenerate
+    :tickets: 1897
+
+    Fixed issue in PostgreSQL server default comparison where a plain string
+    ``server_default`` containing a single quote was not escaped when
+    rendered into the comparison query, causing autogenerate to fail with a
+    syntax error, or in some cases to miss a changed default.
